@@ -1,5 +1,9 @@
 # Roadmap
 
+## Selected security fixes
+- [x] Restrict private-photo signing to the listing owner's specific upload folder (covers both selected photo findings)
+- [ ] Tighten signed-in seller-phone access (awaiting confirmation because current policy intentionally permits all signed-in visitors)
+
 - [x] USD/AED prices and square-foot sizes throughout the marketplace
 - [x] Protected trust labels and Featured-first search ordering
 - [ ] Assign Verified Agent and Featured statuses (waiting for user to identify eligible agents/listings)

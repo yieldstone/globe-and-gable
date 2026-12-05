@@ -33,7 +33,7 @@ use the editor.
 
 - Listings live in the `properties` table and are read through public server functions in `src/lib/properties.functions.ts` (publishable client, SSR-safe); sample agencies remain static while user agency profiles use `agency_profiles`, owner-scoped browser writes and public SSR reads. Prices are stored in USD and converted for display via `src/lib/currency.ts`, so currency switching never touches the data.
 - Listing writes go from the browser Supabase client under the signed-in user's session; RLS enforces owner-only insert/update/delete, so no server function bypasses it.
-- Listing photos sit in a private storage bucket (the workspace blocks public buckets); rows store storage paths for uploads and full URLs for seeded samples, and the read server function turns paths into signed URLs.
+- Listing photos sit in a private storage bucket; before signing or displaying an upload, validate its exact owner/listing/filename path with the shared photo-access helper so writable listing rows cannot expose another upload folder. Full URLs remain supported for seeded samples.
 - The legacy `listings` / `listing_contacts` tables are deprecated and unused; never read or write them.
 - Property filters live in URL search params on `/properties` (parsed by `parseFilters`) so searches are shareable; the home page keeps them in local state and hands them off on "View all".
 - Mortgage math lives in `src/lib/mortgage.ts` (pure, unit-tested) so the calculator page stays presentational.

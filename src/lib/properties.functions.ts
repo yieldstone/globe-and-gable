@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import type { ListingType, Property, PropertyKind } from "./properties";
+import { canSignListingPhoto, listingPhotoPaths } from "./listing-photo-access";
 
 const PHOTOS_BUCKET = "listing-photos";
 const SIGNED_URL_SECONDS = 60 * 60 * 24 * 7;
@@ -30,11 +31,11 @@ function publicClient() {
 // are shown through signed links anyone can open. Sample photos are stored as full URLs.
 async function toProperties(rows: Row[]): Promise<Property[]> {
   if (rows.length === 0) return [];
-  const paths = Array.from(new Set(rows.flatMap((r) => r.images).filter((i) => !i.startsWith("http"))));
+  const paths = listingPhotoPaths(rows);
   const urlFor = new Map<string, string>();
   if (paths.length > 0) {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    // Only paths referenced by listing rows are signed; the bucket itself has no public read rule.
+    // Stored image paths are untrusted: sign only the owning listing's upload folder.
     const { data } = await supabaseAdmin.storage.from(PHOTOS_BUCKET).createSignedUrls(paths, SIGNED_URL_SECONDS);
     const serverBase = (process.env["SUPABASE_URL"] ?? "").replace(/\/+$/, "");
     const publicBase = (import.meta.env["VITE_SUPABASE_URL"] ?? process.env["VITE_SUPABASE_URL"] ?? serverBase).replace(/\/+$/, "");
@@ -66,7 +67,7 @@ async function toProperties(rows: Row[]): Promise<Property[]> {
     beds: r.beds,
     baths: r.baths,
     yearBuilt: r.year_built ?? 0,
-    images: r.images.map((i) => (i.startsWith("http") ? i : urlFor.get(i))).filter((u): u is string => !!u),
+    images: r.images.map((i) => (i.startsWith("http") ? i : canSignListingPhoto(i, r) ? urlFor.get(i) : undefined)).filter((u): u is string => !!u),
     description: r.description,
     features: r.features,
     agencyId: r.agency_id ?? undefined,
