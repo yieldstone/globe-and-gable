@@ -36,5 +36,5 @@
 
 ## Landing engagement
 - [x] Darken hero overlay and add three illustrative locked off-market teasers
-- [x] Add ROI comparison CTA, landing SEO and factual trust bar below previews; use verified platform facts while the truncated trust-bar request awaits clarification
+- [x] Add ROI comparison CTA, landing SEO and trust bar below previews with confirmed wording: Private Advisory • Verified Off-Market Deals • USD & AED Market Analytics
 - [x] Capture name/email privately before PDF download; verified saved leads, unchanged calculations, downloaded report price, desktop/mobile layouts and 47 tests

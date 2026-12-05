@@ -57,9 +57,9 @@ export function OffMarketPreview() {
       </section>
       <div className="border-y bg-card">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-12 gap-y-4 px-4 py-5 text-sm sm:px-6" aria-label="Our commitments">
-          <span className="flex items-center gap-2"><Globe2 className="size-4 text-primary" />USA · Dubai · Abu Dhabi</span>
-          <span className="flex items-center gap-2"><ShieldCheck className="size-4 text-primary" />Private access requests</span>
-          <span className="flex items-center gap-2"><TrendingUp className="size-4 text-primary" />Transparent investment projections</span>
+          <span className="flex items-center gap-2"><Globe2 className="size-4 text-primary" />Private Advisory</span>
+          <span className="flex items-center gap-2"><ShieldCheck className="size-4 text-primary" />Verified Off-Market Deals</span>
+          <span className="flex items-center gap-2"><TrendingUp className="size-4 text-primary" />USD & AED Market Analytics</span>
         </div>
       </div>
       <section className="bg-navy text-navy-foreground" aria-labelledby="roi-cta-title">
