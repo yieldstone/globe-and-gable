@@ -46,3 +46,5 @@ use the editor.
 - Keep app-wide auth and currency context identities stable across hot reloads so newly evaluated consumers still match already-mounted providers.
 - Centralize temporary publishing access in `src/lib/founding-access.ts`; listing and agency submission must not depend on paid plans or grant trust badges automatically.
 - The marketplace ships with no sample listings; pages show the off-market portfolio (agency submit + investor `access_requests`, insert-only for the public) whenever there are zero listings.
+- Landing teasers are illustrative frontend content, never database listings; label sample images and yields so they cannot imply available inventory or guaranteed returns.
+- Full ROI PDF downloads capture validated name/email in private `access_requests` before export; calculations stay ungated and reuse the existing financial result.

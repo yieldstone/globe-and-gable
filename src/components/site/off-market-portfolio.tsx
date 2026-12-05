@@ -15,7 +15,7 @@ export function OffMarketPortfolio() {
   const [done, setDone] = useState(false);
 
   return (
-    <section aria-labelledby="off-market-title" className="overflow-hidden rounded-3xl bg-navy text-navy-foreground shadow-elevated">
+    <section id="private-access" aria-labelledby="off-market-title" className="scroll-mt-24 overflow-hidden rounded-3xl bg-navy text-navy-foreground shadow-elevated">
       <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-[1fr_440px]">
         <div className="flex flex-col justify-center">
           <p className="eyebrow text-highlight">Coming soon</p>

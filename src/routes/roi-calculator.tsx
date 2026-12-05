@@ -11,6 +11,7 @@ import { WhiteLabelAgencyBanner } from "@/components/site/white-label-agency-ban
 import { convertFromUsd, convertToUsd, formatMoney, type Currency } from "@/lib/currency";
 import { calculateRoi, type RoiInput, type RoiMarket, type RoiPropertyMode } from "@/lib/roi";
 import { exportRoiPdf } from "@/lib/roi-pdf";
+import { ReportDownloadDialog } from "@/components/site/report-download-dialog";
 
 export const Route = createFileRoute("/roi-calculator")({
   head: () => ({
@@ -45,6 +46,7 @@ function RoiCalculatorPage() {
   const [mode, setMode] = useState<RoiPropertyMode>("ready");
   const [values, setValues] = useState<RoiInput>(DEFAULT_VALUES);
   const [exporting, setExporting] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const result = useMemo(() => calculateRoi(values, mode), [values, mode]);
   const finalYear = result.rows.at(-1);
@@ -77,6 +79,7 @@ function RoiCalculatorPage() {
       await exportRoiPdf({ market, currency, values, result });
     } catch {
       setExportError("The PDF could not be created. Please try again.");
+      throw new Error("The PDF could not be created. Please try again.");
     } finally {
       setExporting(false);
     }
@@ -230,7 +233,7 @@ function RoiCalculatorPage() {
             </section>
           </div>
 
-          <aside className="lg:sticky lg:top-24 lg:self-start">
+          <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl bg-navy p-7 text-navy-foreground shadow-elevated sm:p-8">
               <div className="flex items-center justify-between gap-3">
                 <p className="eyebrow text-navy-muted">10-year investment IRR</p>
@@ -245,8 +248,8 @@ function RoiCalculatorPage() {
                 <ResultRow label="Initial cash outflow" value={money(result.initialCashOutflow)} />
                 {offPlan && <ResultRow label="Rental income begins" value={`Year ${result.handoverYears + 1}`} />}
               </dl>
-              <Button variant="hero" size="lg" className="mt-7 w-full" disabled={exporting || !result.paymentPlanValid} onClick={() => void downloadPdf()}>
-                <Download />{exporting ? "Creating PDF…" : `Export ${currency} PDF`}
+              <Button variant="hero" size="lg" className="mt-7 h-auto min-h-11 w-full whitespace-normal" disabled={exporting || !result.paymentPlanValid} onClick={() => setReportOpen(true)}>
+                <Download /><span>{exporting ? "Creating PDF…" : `Download ${currency} Investment Report`}</span>
               </Button>
               {exportError && <p className="mt-3 text-xs text-navy-foreground" role="alert">{exportError}</p>}
             </div>
@@ -287,6 +290,7 @@ function RoiCalculatorPage() {
 
         <WhiteLabelAgencyBanner />
       </div>
+      <ReportDownloadDialog open={reportOpen} onOpenChange={setReportOpen} market={market} onDownload={downloadPdf} />
     </>
   );
 }

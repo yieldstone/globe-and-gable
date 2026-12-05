@@ -33,3 +33,8 @@
 - [x] Add ready and off-plan projections with construction payments and post-handover rent
 - [x] Add white-label agency demo modal, private lead storage and WhatsApp CTA
 - [x] Test financial rules and verify desktop/mobile flows in the preview (45 tests; USD/AED, Dubai/Abu Dhabi off-plan, PDF, modal and 390px checks)
+
+## Landing engagement
+- [x] Darken hero overlay and add three illustrative locked off-market teasers
+- [x] Add ROI comparison CTA, landing SEO and factual trust bar below previews; use verified platform facts while the truncated trust-bar request awaits clarification
+- [x] Capture name/email privately before PDF download; verified saved leads, unchanged calculations, downloaded report price, desktop/mobile layouts and 47 tests

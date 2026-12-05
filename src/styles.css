@@ -102,8 +102,8 @@
 
   --gradient-hero: linear-gradient(
     180deg,
-    oklch(0.16 0.05 264 / 0.55) 0%,
-    oklch(0.16 0.05 264 / 0.35) 45%,
+    oklch(0.16 0.05 264 / 0.65) 0%,
+    oklch(0.16 0.05 264 / 0.48) 45%,
     oklch(0.16 0.05 264 / 0.92) 100%
   );
   --gradient-card-image: linear-gradient(180deg, transparent 55%, oklch(0.16 0.05 264 / 0.75) 100%);

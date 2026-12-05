@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { PropertyCard } from "@/components/site/property-card";
 import { SearchFilters } from "@/components/site/search-filters";
 import { OffMarketPortfolio } from "@/components/site/off-market-portfolio";
+import { OffMarketPreview } from "@/components/site/off-market-preview";
 import { filterProperties, sortProperties, type PropertyFilters } from "@/lib/properties";
 import { propertiesQuery } from "@/lib/properties.queries";
 
@@ -14,9 +15,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Globe And Gable — Luxury homes in the USA, Dubai & Abu Dhabi" },
-      { name: "description", content: "Explore luxury villas, penthouses, apartments and townhouses for sale and rent across the USA, Dubai and Abu Dhabi. Prices in USD or AED." },
+      { name: "description", content: "Explore exclusive off-market luxury property previews across Dubai, New York and Abu Dhabi. Request private access and compare property ROI in USD or AED." },
       { property: "og:title", content: "Globe And Gable — Luxury homes in the USA, Dubai & Abu Dhabi" },
-      { property: "og:description", content: "Discover luxury real estate across the USA, Dubai and Abu Dhabi." },
+      { property: "og:description", content: "Discover exclusive off-market property previews, request private access and explore investment returns across the USA, Dubai and Abu Dhabi." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -36,8 +37,8 @@ function Index() {
       <section className="relative isolate overflow-hidden bg-navy-deep text-navy-foreground">
         <img src={heroImg} alt="" width={1920} height={1088} className="absolute inset-0 -z-20 size-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-        <div className="mx-auto max-w-7xl px-4 pb-40 pt-20 sm:px-6 sm:pt-28">
-          <p className="eyebrow text-highlight">USA · Dubai · Abu Dhabi — Curated Luxury Real Estate</p>
+        <div className="mx-auto max-w-7xl px-4 pb-16 pt-20 sm:px-6 sm:pt-24">
+          <p className="eyebrow text-gold">USA · Dubai · Abu Dhabi — Curated Luxury Real Estate</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] sm:text-6xl">
             Globe And Gable
           </h1>
@@ -47,11 +48,12 @@ function Index() {
           </p>
         </div>
       </section>
+      <OffMarketPreview />
 
       {properties.length === 0 ? (
-        <div className="relative z-10 mx-auto -mt-28 max-w-7xl px-4 sm:px-6"><OffMarketPortfolio /></div>
+        <div className="mx-auto mt-12 max-w-7xl px-4 sm:px-6"><OffMarketPortfolio /></div>
       ) : (<>
-      <div className="relative z-10 mx-auto -mt-28 max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto mt-12 max-w-7xl px-4 sm:px-6">
         <SearchFilters
           value={filters}
           onChange={setFilters}
@@ -89,6 +91,7 @@ function Index() {
         )}
       </section>
       </>)}
+      {properties.length > 0 && <div className="mx-auto mt-12 max-w-7xl px-4 sm:px-6"><OffMarketPortfolio /></div>}
 
       <section className="mx-auto mt-24 max-w-7xl px-4 sm:px-6">
         <div className="grid gap-6 md:grid-cols-3">
