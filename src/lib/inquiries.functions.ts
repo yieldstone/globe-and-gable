@@ -4,17 +4,24 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const UUID = z.string().uuid();
 
-async function phoneFor(propertyId: string): Promise<string | null> {
+async function phoneFor(propertyId: string, ownerId?: string): Promise<string | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data } = await supabaseAdmin.from("properties").select("seller_phone").eq("id", propertyId).maybeSingle();
+  let query = supabaseAdmin.from("properties").select("seller_phone").eq("id", propertyId);
+  if (ownerId !== undefined) query = query.eq("user_id", ownerId);
+  const { data, error } = await query.maybeSingle();
+  if (error) throw new Error("Could not load contact details. Please try again.");
   return data?.seller_phone ?? null;
 }
 
-// Signed-in visitors may see the seller's phone number.
+// Sign-in alone never grants another seller's phone: match the verified caller
+// to the listing owner in the same query. Visitors unlock through submitInquiry.
 export const getSellerPhone = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: { propertyId: string }) => ({ propertyId: UUID.parse(input?.propertyId) }))
-  .handler(async ({ data }) => ({ phone: await phoneFor(data.propertyId) }));
+  .handler(async ({ data, context }) => {
+    if (!context.userId) return { phone: null };
+    return { phone: await phoneFor(data.propertyId, context.userId) };
+  });
 
 export const inquirySchema = z.object({
   propertyId: UUID,

@@ -42,7 +42,7 @@ use the editor.
 - Keep area storage in square meters and price storage in USD; convert only at display and form boundaries so switching units or currency never rewrites listing data.
 - Sort with `sortProperties` on both home and search; its Featured-first priority must apply before any secondary sort.
 - Property-level financial estimates reuse pure mortgage and rental ROI functions; ROI uses user-entered rental income and operating costs rather than invented market returns.
-- WhatsApp links use the public agency business number for agency listings, otherwise only seller phones already revealed by sign-in or inquiry; missing or non-international numbers fall back to inquiry so public links cannot leak private contact details.
+- Seller-phone auto-reads must match the verified caller to the listing owner in the database query; other visitors unlock contact only after a saved inquiry, so sign-in alone cannot harvest seller phones. WhatsApp uses public agency numbers or authorized seller contact, falling back to inquiry for missing/non-international numbers.
 - Keep app-wide auth and currency context identities stable across hot reloads so newly evaluated consumers still match already-mounted providers.
 - Centralize temporary publishing access in `src/lib/founding-access.ts`; listing and agency submission must not depend on paid plans or grant trust badges automatically.
 - The marketplace ships with no sample listings; pages show the off-market portfolio (agency submit + investor `access_requests`, insert-only for the public) whenever there are zero listings.

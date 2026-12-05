@@ -220,12 +220,12 @@ function PropertyPage() {
               <Button asChild size="lg" variant="outline" className="mt-2 w-full">
                 <a href={`tel:${visiblePhone.replace(/\s/g, "")}`}><Phone /> {visiblePhone}</a>
               </Button>
-            ) : !user ? (
+            ) : (
               <p className="mt-3 flex items-start gap-2 text-xs text-muted-foreground">
                 <Lock className="mt-0.5 size-3.5 shrink-0" />
-                <span>Phone number is shown after you <Link to="/auth" className="font-medium text-primary hover:underline">sign in</Link> or send an inquiry.</span>
+                <span>Send an inquiry to unlock the seller’s phone number.</span>
               </p>
-            ) : null}
+            )}
           </div>
 
           {p.listing === "buy" && (
