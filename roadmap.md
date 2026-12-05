@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Selected security fixes
-- [x] Restrict private-photo signing to the listing owner's specific upload folder (covers both selected photo findings)
+- [x] Restrict private-photo signing to the listing owner's specific upload folder; update only the photo finding selected in the latest request
 - [ ] Tighten signed-in seller-phone access (awaiting confirmation because current policy intentionally permits all signed-in visitors)
 
 - [x] USD/AED prices and square-foot sizes throughout the marketplace
